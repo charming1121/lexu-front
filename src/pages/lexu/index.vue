@@ -6,7 +6,7 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script setup lang="tsx">
 import api from '@/api'
 import { useFetch } from '@/hooks'
 import { assets, dateFormat, incFormat } from '@/utils/common'
