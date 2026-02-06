@@ -1,0 +1,110 @@
+@import './font-family.less';
+@import './reset.less';
+@import './flex.less';
+@import './font.less';
+.page-wrap {
+  padding: 0 var(--td-comp-paddingLR-xl) var(--td-comp-paddingLR-xl);
+}
+
+// hack t-space下的icon无法居中对齐问题
+.t-space-item .icon-block {
+  display: block;
+}
+.block {
+  display: block;
+}
+.t-space-item.w100 {
+  width: 100%;
+}
+// hack t-divider分割线margin重置
+.t-divider.margin-no {
+  margin: 0;
+}
+
+// 圆角
+.circle-radius {
+  border-radius: 50%;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.radius-t5 {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.radius-t10 {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+// ===== 全局设置
+.dl-py12 {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.dl-px12 {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.dl-mx12 {
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+.dl-my12 {
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+.dl-py16 {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.dl-px16 {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.dl-py20 {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+.dl-px24 {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.dl-py24 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.dl-mx24 {
+  margin-left: 24px;
+  margin-right: 24px;
+}
+.dl-my24 {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+// 达人资质tag
+.tag {
+  border-radius: 12px;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+
+.tag1 {
+  background: linear-gradient(90deg, #f4d36e 0%, #fdf4d6 47.95%, #fac76f 100%);
+  color: #4f3f0f;
+  border-color: #d8b346;
+}
+
+.tag2 {
+  background: linear-gradient(90deg, #d0e8f0 0%, #ffffff 49.32%, #d0e8f0 100%);
+  color: #357186;
+  border-color: #99c0c7;
+}
+
+.tag3 {
+  background: linear-gradient(90deg, #d0cec6 0%, #ffffff 48.57%, #c4bfae 100%);
+  color: #5d5e54;
+  border-color: #8a7f76;
+}
