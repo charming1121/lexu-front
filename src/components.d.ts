@@ -7,8 +7,21 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    HelloWorld: typeof import('./components/HelloWorld.vue')['default']
+    ChangeChart: typeof import('./components/chart/change-chart.vue')['default']
+    ChannelRadio: typeof import('./components/com-head/channel-radio.vue')['default']
+    ComAffix: typeof import('./components/com-affix/index.vue')['default']
+    ComEmpty: typeof import('./components/com-empty/index.vue')['default']
+    FocusCheck: typeof import('./components/com-head/focus-check.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TAside: typeof import('tdesign-vue-next')['Aside']
+    TConfigProvider: typeof import('tdesign-vue-next')['ConfigProvider']
+    TContent: typeof import('tdesign-vue-next')['Content']
+    TIcon: typeof import('tdesign-vue-next')['Icon']
+    TimeRadio: typeof import('./components/com-head/time-radio.vue')['default']
+    TLayout: typeof import('tdesign-vue-next')['Layout']
+    TMenu: typeof import('tdesign-vue-next')['Menu']
+    TMenuItem: typeof import('tdesign-vue-next')['MenuItem']
+    TWatermark: typeof import('tdesign-vue-next')['Watermark']
   }
 }
