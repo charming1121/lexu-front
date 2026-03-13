@@ -908,9 +908,12 @@ export const formatTag = (str: string) => {
 }
 
 export const getUserName = () => {
-  const clinetName = decodeURIComponent(getCookie('client'))
-  const username = getCookie('username')
-  return `${clinetName} ${username}`
+  const rawClient = getCookie('client')
+  const clinetName = rawClient ? decodeURIComponent(rawClient) : ''
+  const username = getCookie('username') || ''
+  const text = `${clinetName} ${username}`.trim()
+  if (!text || text.includes('undefined')) return ''
+  return text
 }
 export const getHref = () => {
   const currentHref = location.href

@@ -72,18 +72,28 @@ export default ({ mode }: ConfigEnv): UserConfig => {
       // host: '127.0.0.1', // 指定服务器主机名
       port: 5177, // 指定服务器端口
       // open: true, // 自动在浏览器中打开
-      // proxy: {
-      //   '/leshu_dev/dollar-test-dashboard': {
-      //     target: 'http://192.168.0.65:7788', // 代理的目标地址
-      //     changeOrigin: true, // 是否改变源地址
-      //     rewrite: (path) => path.replace(/^\/leshu_dev\/dollar-test-dashboard/, '/dollar-test-dashboard'), // 路径重写
-      //   },
-      //   '/leshu_dev': {
-      //     target: 'http://192.168.0.65:7788', // 代理的目标地址
-      //     changeOrigin: true, // 是否改变源地址
-      //     rewrite: (path) => path.replace(/^\/leshu_dev/, '/dollar-test-dashboard'), // 路径重写
-      //   },
-      // },
+      proxy: {
+        // 代理taghub接口，解决CORS问题
+        '/taghub': {
+          target: 'https://taghub.cdollar.cn',
+          changeOrigin: true, // 是否改变源地址
+          secure: true, // 如果是https接口，需要配置这个参数
+          rewrite: (path) => {
+            // 将 /taghub/query-service/xxx 转换为 //taghub/query-service/xxx（保持双斜杠）
+            return path.replace(/^\/taghub/, '//taghub')
+          },
+        },
+        // '/leshu_dev/dollar-test-dashboard': {
+        //   target: 'http://192.168.0.65:7788', // 代理的目标地址
+        //   changeOrigin: true, // 是否改变源地址
+        //   rewrite: (path) => path.replace(/^\/leshu_dev\/dollar-test-dashboard/, '/dollar-test-dashboard'), // 路径重写
+        // },
+        // '/leshu_dev': {
+        //   target: 'http://192.168.0.65:7788', // 代理的目标地址
+        //   changeOrigin: true, // 是否改变源地址
+        //   rewrite: (path) => path.replace(/^\/leshu_dev/, '/dollar-test-dashboard'), // 路径重写
+        // },
+      },
     },
   }
 }

@@ -1,0 +1,187 @@
+openapi: 3.0.3
+info:
+  title: Leshu Query Service API
+  description: 内容查询接口
+  version: 1.0.0
+
+servers:
+  - url: https://taghub.cdollar.cn//taghub/
+
+paths:
+
+  /query-service/articleList:
+    post:
+      summary: 查询文章帖子列表
+      operationId: articleList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArticleListRequest'
+      responses:
+        "200":
+          description: 返回文章列表
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /query-service/tagList:
+    get:
+      summary: 查询内容标签列表
+      operationId: tagList
+      parameters:
+        - $ref: '#/components/parameters/channel'
+        - $ref: '#/components/parameters/version'
+        - $ref: '#/components/parameters/timestamp'
+        - $ref: '#/components/parameters/sign'
+      responses:
+        "200":
+          description: 标签列表
+
+  /query-service/publisherList:
+    get:
+      summary: 查询相关机构列表
+      operationId: publisherList
+      parameters:
+        - $ref: '#/components/parameters/channel'
+        - $ref: '#/components/parameters/version'
+        - $ref: '#/components/parameters/timestamp'
+        - $ref: '#/components/parameters/sign'
+      responses:
+        "200":
+          description: 机构列表
+
+  /query-service/materialList:
+    post:
+      summary: 查询内容材料列表
+      operationId: materialList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialListRequest'
+      responses:
+        "200":
+          description: 材料列表
+
+
+components:
+
+  parameters:
+
+    channel:
+      name: channel
+      in: query
+      required: true
+      schema:
+        type: string
+      description: 渠道标识
+
+    version:
+      name: version
+      in: query
+      required: true
+      schema:
+        type: string
+      description: 接口版本
+
+    timestamp:
+      name: timestamp
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+      description: 当前毫秒时间戳
+
+    sign:
+      name: sign
+      in: query
+      required: true
+      schema:
+        type: string
+      description: 请求签名
+
+
+  schemas:
+
+    BaseAuth:
+      type: object
+      required:
+        - channel
+        - version
+        - timestamp
+        - sign
+      properties:
+
+        channel:
+          type: string
+          example: huitianfu
+
+        version:
+          type: string
+          example: "1.0.0"
+
+        timestamp:
+          type: integer
+          format: int64
+          example: 1675392649030
+
+        sign:
+          type: string
+          example: ABDWG
+
+
+    ArticleListRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseAuth'
+        - type: object
+          properties:
+
+            pageNum:
+              type: integer
+              example: 1
+
+            pageSize:
+              type: integer
+              example: 10
+
+            platform:
+              type: string
+              description: 平台
+              example: xiaohongshu
+
+            publisherName:
+              type: string
+              example: 汇添富基金
+
+            tag:
+              type: string
+              example: vswzhn
+
+            sw1:
+              type: string
+              example: bmxqgr
+
+
+    MaterialListRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseAuth'
+        - type: object
+          properties:
+
+            pageNum:
+              type: integer
+
+            pageSize:
+              type: integer
+
+            materialType:
+              type: string
+              description: 内容类型
+
+            platform:
+              type: string
